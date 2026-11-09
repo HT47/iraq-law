@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as LawyersIndexRouteImport } from './routes/lawyers.index'
+import { Route as LawyersIdRouteImport } from './routes/lawyers.$id'
+import { Route as LibraryIndexRouteImport } from './routes/library.index'
+import { Route as LibraryIdRouteImport } from './routes/library.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawyersIndexRoute = LawyersIndexRouteImport.update({
+  id: '/lawyers/',
+  path: '/lawyers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawyersIdRoute = LawyersIdRouteImport.update({
+  id: '/lawyers/$id',
+  path: '/lawyers/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryIndexRoute = LibraryIndexRouteImport.update({
+  id: '/library/',
+  path: '/library/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryIdRoute = LibraryIdRouteImport.update({
+  id: '/library/$id',
+  path: '/library/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/lawyers/$id': typeof LawyersIdRoute
+  '/library/$id': typeof LibraryIdRoute
+  '/lawyers/': typeof LawyersIndexRoute
+  '/library/': typeof LibraryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/lawyers/$id': typeof LawyersIdRoute
+  '/library/$id': typeof LibraryIdRoute
+  '/lawyers': typeof LawyersIndexRoute
+  '/library': typeof LibraryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/lawyers/$id': typeof LawyersIdRoute
+  '/library/$id': typeof LibraryIdRoute
+  '/lawyers/': typeof LawyersIndexRoute
+  '/library/': typeof LibraryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/lawyers/$id'
+    | '/library/$id'
+    | '/lawyers/'
+    | '/library/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/assistant'
+    | '/lawyers/$id'
+    | '/library/$id'
+    | '/lawyers'
+    | '/library'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/lawyers/$id'
+    | '/library/$id'
+    | '/lawyers/'
+    | '/library/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  LawyersIdRoute: typeof LawyersIdRoute
+  LibraryIdRoute: typeof LibraryIdRoute
+  LawyersIndexRoute: typeof LawyersIndexRoute
+  LibraryIndexRoute: typeof LibraryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lawyers/': {
+      id: '/lawyers/'
+      path: '/lawyers'
+      fullPath: '/lawyers/'
+      preLoaderRoute: typeof LawyersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lawyers/$id': {
+      id: '/lawyers/$id'
+      path: '/lawyers/$id'
+      fullPath: '/lawyers/$id'
+      preLoaderRoute: typeof LawyersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/': {
+      id: '/library/'
+      path: '/library'
+      fullPath: '/library/'
+      preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/$id': {
+      id: '/library/$id'
+      path: '/library/$id'
+      fullPath: '/library/$id'
+      preLoaderRoute: typeof LibraryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  LawyersIdRoute: LawyersIdRoute,
+  LibraryIdRoute: LibraryIdRoute,
+  LawyersIndexRoute: LawyersIndexRoute,
+  LibraryIndexRoute: LibraryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

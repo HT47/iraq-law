@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bell, Search, Star, Sparkles as _x, ChevronRight, Scale } from "lucide-react";
+import { Bell, Search, Star, ChevronRight, Scale } from "lucide-react";
 import { categories, lawyers, laws } from "@/lib/data";
 import { useState } from "react";
 
@@ -14,7 +14,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-void _x;
 
 function Home() {
   const [q, setQ] = useState("");
