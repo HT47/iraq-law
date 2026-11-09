@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { I18nProvider } from "@/lib/i18n";
 import { BottomNav } from "@/components/BottomNav";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -125,12 +126,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <I18nProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="mx-auto min-h-screen max-w-md pb-32">
         <Outlet />
       </div>
       <BottomNav />
       <Toaster position="top-center" />
+      </I18nProvider>
     </QueryClientProvider>
   );
 }
