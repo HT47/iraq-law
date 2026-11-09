@@ -11,6 +11,7 @@ export const languages: { code: Lang; name: string; flag: string; rtl: boolean }
 ];
 
 const en = {
+  change_photo: "Change photo", photo_saved: "Profile photo saved",
   nav_home: "Home", nav_laws: "Laws", nav_assistant: "Assistant", nav_lawyers: "Lawyers", nav_profile: "Profile",
   back: "Back", notifications: "Notifications", ok: "OK",
   greet_morning: "Good morning!", greet_evening: "Good evening!", how_help: "How can I help you today?",
@@ -64,6 +65,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
+  change_photo: "Changer la photo", photo_saved: "Photo de profil enregistrée",
   nav_home: "Accueil", nav_laws: "Lois", nav_assistant: "Assistant", nav_lawyers: "Avocats", nav_profile: "Profil",
   back: "Retour", notifications: "Notifications", ok: "OK",
   greet_morning: "Bonjour !", greet_evening: "Bonsoir !", how_help: "Comment puis-je vous aider ?",
@@ -115,6 +117,7 @@ const fr: Record<Key, string> = {
 };
 
 const ar: Record<Key, string> = {
+  change_photo: "تغيير الصورة", photo_saved: "تم حفظ صورة الملف الشخصي",
   nav_home: "الرئيسية", nav_laws: "القوانين", nav_assistant: "المساعد", nav_lawyers: "المحامون", nav_profile: "حسابي",
   back: "رجوع", notifications: "الإشعارات", ok: "بحث",
   greet_morning: "صباح الخير!", greet_evening: "مساء الخير!", how_help: "كيف يمكنني مساعدتك اليوم؟",
@@ -166,6 +169,7 @@ const ar: Record<Key, string> = {
 };
 
 const ckb: Record<Key, string> = {
+  change_photo: "گۆڕینی وێنە", photo_saved: "وێنەی پرۆفایل پاشەکەوت کرا",
   nav_home: "سەرەکی", nav_laws: "یاساکان", nav_assistant: "یاریدەدەر", nav_lawyers: "پارێزەران", nav_profile: "پرۆفایل",
   back: "گەڕانەوە", notifications: "ئاگادارکردنەوەکان", ok: "گەڕان",
   greet_morning: "بەیانیت باش!", greet_evening: "ئێوارەت باش!", how_help: "ئەمڕۆ چۆن یارمەتیت بدەم؟",
@@ -217,6 +221,7 @@ const ckb: Record<Key, string> = {
 };
 
 const bad: Record<Key, string> = {
+  change_photo: "گوهۆڕینا وێنەی", photo_saved: "وێنەیێ پرۆفایلێ هاتە پاراستن",
   nav_home: "سەرەکی", nav_laws: "یاسا", nav_assistant: "هاریکار", nav_lawyers: "پارێزەر", nav_profile: "پرۆفایل",
   back: "زڤڕین", notifications: "ئاگەهداری", ok: "لێگەڕیان",
   greet_morning: "سپێدە باش!", greet_evening: "ئێڤار باش!", how_help: "ئەڤرۆ ئەز چاوا دشێم هاریکاریا تە بکەم؟",

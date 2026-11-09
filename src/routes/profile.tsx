@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { useState } from "react";
-import { Calendar, Briefcase, FileText, Bell, Settings, Globe, HelpCircle, Info, LogOut, ChevronRight, Crown, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Calendar, Briefcase, FileText, Bell, Settings, Globe, HelpCircle, Info, LogOut, ChevronRight, Crown, User, Camera } from "lucide-react";
 import { useI18n, LanguagePicker, languages, type Key } from "@/lib/i18n";
 
 export const Route = createFileRoute("/profile")({
@@ -30,12 +30,35 @@ function Profile() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
   const [showLang, setShowLang] = useState(false);
+  const [photo, setPhoto] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { setPhoto(localStorage.getItem("profile_photo")); }, []);
+  const onFile = (f?: File) => {
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      // shrink to 256px so it fits in browser storage
+      const c = document.createElement("canvas"); const size = 256;
+      const sc = Math.max(size / img.width, size / img.height);
+      c.width = c.height = size;
+      c.getContext("2d")!.drawImage(img, (size - img.width * sc) / 2, (size - img.height * sc) / 2, img.width * sc, img.height * sc);
+      const url = c.toDataURL("image/jpeg", 0.85);
+      localStorage.setItem("profile_photo", url); setPhoto(url); toast.success(t("photo_saved"));
+    };
+    img.src = URL.createObjectURL(f);
+  };
   const cur = languages.find((l) => l.code === lang)!;
   return (
     <div className="space-y-5 px-5 pt-6">
       <h1 className="text-center text-xl font-bold text-primary">{t("profile")}</h1>
       <div className="flex flex-col items-center">
-        <div className="grid h-24 w-24 place-items-center rounded-full bg-navy text-accent ring-4 ring-accent/50"><User className="h-10 w-10" /></div>
+        <button onClick={() => fileRef.current?.click()} aria-label={t("change_photo")} className="relative">
+          <div className="grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-navy text-accent ring-4 ring-accent/50">
+            {photo ? <img src={photo} alt={t("guest")} className="h-full w-full object-cover" /> : <User className="h-10 w-10" />}
+          </div>
+          <span className="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-foreground shadow"><Camera className="h-4 w-4" /></span>
+        </button>
+        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
         <p className="mt-3 text-lg font-bold">{t("guest")}</p>
         <p className="flex items-center gap-1 text-sm font-semibold text-accent">{t("free_member")} <Crown className="h-4 w-4" /></p>
       </div>
