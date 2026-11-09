@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as LawyersIndexRouteImport } from './routes/lawyers.index'
 import { Route as LawyersIdRouteImport } from './routes/lawyers.$id'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LawyersIndexRoute = LawyersIndexRouteImport.update({
@@ -50,6 +56,7 @@ const LibraryIdRoute = LibraryIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/profile': typeof ProfileRoute
   '/lawyers/$id': typeof LawyersIdRoute
   '/library/$id': typeof LibraryIdRoute
   '/lawyers/': typeof LawyersIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/profile': typeof ProfileRoute
   '/lawyers/$id': typeof LawyersIdRoute
   '/library/$id': typeof LibraryIdRoute
   '/lawyers': typeof LawyersIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
+  '/profile': typeof ProfileRoute
   '/lawyers/$id': typeof LawyersIdRoute
   '/library/$id': typeof LibraryIdRoute
   '/lawyers/': typeof LawyersIndexRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/assistant'
+    | '/profile'
     | '/lawyers/$id'
     | '/library/$id'
     | '/lawyers/'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/assistant'
+    | '/profile'
     | '/lawyers/$id'
     | '/library/$id'
     | '/lawyers'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/assistant'
+    | '/profile'
     | '/lawyers/$id'
     | '/library/$id'
     | '/lawyers/'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssistantRoute: typeof AssistantRoute
+  ProfileRoute: typeof ProfileRoute
   LawyersIdRoute: typeof LawyersIdRoute
   LibraryIdRoute: typeof LibraryIdRoute
   LawyersIndexRoute: typeof LawyersIndexRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lawyers/': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssistantRoute: AssistantRoute,
+  ProfileRoute: ProfileRoute,
   LawyersIdRoute: LawyersIdRoute,
   LibraryIdRoute: LibraryIdRoute,
   LawyersIndexRoute: LawyersIndexRoute,

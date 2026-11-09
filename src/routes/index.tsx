@@ -52,9 +52,10 @@ function Home() {
           {q && <Link to="/library" search={{ q }} className="text-sm font-bold text-primary">OK</Link>}
         </form>
         <div className="no-scrollbar -mx-5 mt-4 flex gap-2 overflow-x-auto px-5">
-          {[["Lois", "/library"], ["Demander à l'IA", "/assistant"], ["Affaires récentes", "/library"], ["Avocats", "/lawyers"]].map(([t, to]) => (
-            <Link key={t} to={to as "/library"} search={to === "/library" ? { q: undefined } : undefined as never} className="shrink-0 rounded-full border border-primary-foreground/30 px-4 py-1.5 text-xs font-semibold">{t}</Link>
-          ))}
+          <Link to="/library" search={{ q: undefined }} className="shrink-0 rounded-full border border-primary-foreground/30 px-4 py-1.5 text-xs font-semibold">Lois</Link>
+          <Link to="/assistant" className="shrink-0 rounded-full border border-primary-foreground/30 px-4 py-1.5 text-xs font-semibold">Demander à l'IA</Link>
+          <Link to="/library" search={{ q: "Pénal" }} className="shrink-0 rounded-full border border-primary-foreground/30 px-4 py-1.5 text-xs font-semibold">Affaires récentes</Link>
+          <Link to="/lawyers" className="shrink-0 rounded-full border border-primary-foreground/30 px-4 py-1.5 text-xs font-semibold">Avocats</Link>
         </div>
       </section>
 
