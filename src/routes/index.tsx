@@ -38,9 +38,9 @@ function Home() {
           <div className="grid h-11 w-11 place-items-center rounded-2xl bg-navy text-accent"><Scale className="h-6 w-6" /></div>
           <p className="text-lg font-extrabold leading-none text-primary">IRAQ LAW<br /><span className="text-accent">2027</span></p>
         </div>
-        <button aria-label="Notifications" className="relative grid h-11 w-11 place-items-center rounded-full bg-card shadow">
+        <Link to="/notifications" aria-label="Notifications" className="relative grid h-11 w-11 place-items-center rounded-full bg-card shadow">
           <Bell className="h-5 w-5 text-primary" /><span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-destructive" />
-        </button>
+        </Link>
       </header>
 
       <section className="rounded-3xl bg-navy p-5 text-primary-foreground shadow-xl">

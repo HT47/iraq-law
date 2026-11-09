@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronLeft, Bookmark } from "lucide-react";
 import { laws } from "@/lib/data";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/library/$id")({
   loader: ({ params }) => {
@@ -19,11 +21,12 @@ export const Route = createFileRoute("/library/$id")({
 
 function Law() {
   const l = Route.useLoaderData();
+  const [saved, setSaved] = useState(false);
   return (
     <div className="space-y-5 px-5 pt-6">
       <div className="flex items-center justify-between">
         <Link to="/library" search={{ q: undefined }} aria-label="Retour" className="grid h-11 w-11 place-items-center rounded-full bg-card"><ChevronLeft className="h-5 w-5" /></Link>
-        <button aria-label="Enregistrer" className="grid h-11 w-11 place-items-center rounded-full bg-card"><Bookmark className="h-5 w-5" /></button>
+        <button onClick={() => { setSaved(!saved); toast.success(saved ? "Retiré des favoris" : "Texte enregistré"); }} aria-label="Enregistrer" className="grid h-11 w-11 place-items-center rounded-full bg-card"><Bookmark className={`h-5 w-5 ${saved ? "fill-accent text-accent" : ""}`} /></button>
       </div>
       <div className="rounded-3xl bg-hero p-6">
         <p className="text-xs font-semibold uppercase tracking-widest">{l.jurisdiction} · {l.category}</p>
