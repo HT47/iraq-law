@@ -1,3 +1,4 @@
+import type React from "react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Lang = "fr" | "en" | "ar" | "ckb" | "bad";
@@ -275,7 +276,9 @@ const bad: Record<Key, string> = {
 export const dict: Record<Lang, Record<Key, string>> = { en, fr, ar, ckb, bad };
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Record<string, string | number>) => string; rtl: boolean };
-const I18n = createContext<Ctx | null>(null);
+// Keep one context instance across hot reloads so provider and consumers always match.
+const g = globalThis as unknown as { __i18nCtx?: React.Context<Ctx | null> };
+const I18n = (g.__i18nCtx ??= createContext<Ctx | null>(null));
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
