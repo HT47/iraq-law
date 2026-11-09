@@ -126,7 +126,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="mx-auto min-h-screen max-w-md pb-28">
+      <div className="mx-auto min-h-screen max-w-md pb-32">
         <Outlet />
       </div>
       <BottomNav />
