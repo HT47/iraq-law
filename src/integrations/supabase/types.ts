@@ -14,16 +14,192 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      legal_amendments: {
+        Row: {
+          amended_by_document_id: string
+          article_no: string | null
+          created_at: string
+          document_id: string
+          id: string
+          note: string | null
+        }
+        Insert: {
+          amended_by_document_id: string
+          article_no?: string | null
+          created_at?: string
+          document_id: string
+          id?: string
+          note?: string | null
+        }
+        Update: {
+          amended_by_document_id?: string
+          article_no?: string | null
+          created_at?: string
+          document_id?: string
+          id?: string
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_amendments_amended_by_document_id_fkey"
+            columns: ["amended_by_document_id"]
+            isOneToOne: false
+            referencedRelation: "legal_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legal_amendments_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "legal_documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legal_articles: {
+        Row: {
+          applies_in_krg: boolean
+          article_no: string
+          created_at: string
+          document_id: string
+          embedding: string | null
+          heading: string | null
+          id: string
+          sort_order: number
+          text: string
+          text_normalized: string
+        }
+        Insert: {
+          applies_in_krg?: boolean
+          article_no: string
+          created_at?: string
+          document_id: string
+          embedding?: string | null
+          heading?: string | null
+          id?: string
+          sort_order: number
+          text: string
+          text_normalized: string
+        }
+        Update: {
+          applies_in_krg?: boolean
+          article_no?: string
+          created_at?: string
+          document_id?: string
+          embedding?: string | null
+          heading?: string | null
+          id?: string
+          sort_order?: number
+          text?: string
+          text_normalized?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legal_articles_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "legal_documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legal_documents: {
+        Row: {
+          created_at: string
+          doc_type: string
+          gazette_date: string | null
+          gazette_issue: string | null
+          id: string
+          jurisdiction: Database["public"]["Enums"]["legal_jurisdiction"]
+          language: string
+          license_note: string | null
+          number: string | null
+          sha256: string
+          source_url: string | null
+          status: Database["public"]["Enums"]["legal_status"]
+          status_verified_at: string | null
+          title_ar: string | null
+          title_ckb: string | null
+          title_en: string | null
+          updated_at: string
+          year: number | null
+        }
+        Insert: {
+          created_at?: string
+          doc_type: string
+          gazette_date?: string | null
+          gazette_issue?: string | null
+          id?: string
+          jurisdiction: Database["public"]["Enums"]["legal_jurisdiction"]
+          language: string
+          license_note?: string | null
+          number?: string | null
+          sha256: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["legal_status"]
+          status_verified_at?: string | null
+          title_ar?: string | null
+          title_ckb?: string | null
+          title_en?: string | null
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          doc_type?: string
+          gazette_date?: string | null
+          gazette_issue?: string | null
+          id?: string
+          jurisdiction?: Database["public"]["Enums"]["legal_jurisdiction"]
+          language?: string
+          license_note?: string | null
+          number?: string | null
+          sha256?: string
+          source_url?: string | null
+          status?: Database["public"]["Enums"]["legal_status"]
+          status_verified_at?: string | null
+          title_ar?: string | null
+          title_ckb?: string | null
+          title_en?: string | null
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      search_legal_articles: {
+        Args: {
+          p_jurisdiction?: Database["public"]["Enums"]["legal_jurisdiction"]
+          p_limit?: number
+          q: string
+        }
+        Returns: {
+          applies_in_krg: boolean
+          article_id: string
+          article_no: string
+          article_text: string
+          doc_number: string
+          doc_status: Database["public"]["Enums"]["legal_status"]
+          doc_type: string
+          doc_year: number
+          document_id: string
+          heading: string
+          jurisdiction: Database["public"]["Enums"]["legal_jurisdiction"]
+          score: number
+          status_verified_at: string
+          title_ar: string
+          title_ckb: string
+          title_en: string
+        }[]
+      }
     }
     Enums: {
-      [_ in never]: never
+      legal_jurisdiction: "federal" | "krg"
+      legal_status: "in_force" | "amended" | "repealed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +326,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      legal_jurisdiction: ["federal", "krg"],
+      legal_status: ["in_force", "amended", "repealed"],
+    },
   },
 } as const

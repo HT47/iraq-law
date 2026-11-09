@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794257618875,
+      "tag": "0000_create_legal_schema",
+      "breakpoints": true
+    }
+  ]
 }
