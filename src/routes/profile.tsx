@@ -43,7 +43,7 @@ function Profile() {
       c.width = c.height = size;
       c.getContext("2d")!.drawImage(img, (size - img.width * sc) / 2, (size - img.height * sc) / 2, img.width * sc, img.height * sc);
       const url = c.toDataURL("image/jpeg", 0.85);
-      localStorage.setItem("profile_photo", url); setPhoto(url); toast.success(t("photo_saved"));
+      localStorage.setItem("profile_photo", url); setPhoto(url); window.dispatchEvent(new Event("profile-photo")); toast.success(t("photo_saved"));
     };
     img.src = URL.createObjectURL(f);
   };
