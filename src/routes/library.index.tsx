@@ -4,7 +4,7 @@ import { useState } from "react";
 import { laws } from "@/lib/data";
 
 export const Route = createFileRoute("/library/")({
-  validateSearch: (s: Record<string, unknown>): { q?: string } => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string | undefined } => ({ q: typeof s['q'] === "string" ? s['q'] : undefined }),
   head: () => ({ meta: [
     { title: "Bibliothèque juridique — IRAQ LAW 2027" },
     { name: "description", content: "Constitution, lois fédérales et lois du Kurdistan, avec source et statut." },

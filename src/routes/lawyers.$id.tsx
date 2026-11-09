@@ -24,7 +24,7 @@ const slots = ["09:00", "11:00", "14:00", "16:30"];
 function Lawyer() {
   const l = Route.useLoaderData();
   const days = nextDays();
-  const [day, setDay] = useState(days[1].key);
+  const [day, setDay] = useState(days[1]?.key ?? "");
   const [slot, setSlot] = useState(slots[0]);
   const [fav, setFav] = useState(false);
   const [booked, setBooked] = useState(false);
