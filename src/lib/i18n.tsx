@@ -281,7 +281,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const rtl = languages.find((l) => l.code === lang)?.rtl ?? false;
   useEffect(() => {
     document.documentElement.lang = lang === "bad" ? "ku" : lang;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    // Layout stays left-to-right in every language (user choice); only the text changes.
+    document.documentElement.dir = "ltr";
   }, [lang, rtl]);
   const setLang = (l: Lang) => { setLangState(l); localStorage.setItem("lang", l); };
   const t = (k: Key, vars?: Record<string, string | number>) => {
