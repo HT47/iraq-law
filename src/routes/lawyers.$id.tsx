@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { lawyers, formatIQD, nextDays } from "@/lib/data";
 import { useI18n, dict } from "@/lib/i18n";
+import { cityName } from "@/lib/cities";
 
 export const Route = createFileRoute("/lawyers/$id")({
   loader: ({ params }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/lawyers/$id")({
   },
   head: ({ loaderData }) => ({ meta: [
     { title: loaderData ? `${loaderData.name} — Avocat · IRAQ LAW 2027` : "Avocat introuvable" },
-    { name: "description", content: loaderData ? `${dict.fr[loaderData.specialty]} — ${dict.fr[loaderData.city]}.` : "" },
+    { name: "description", content: loaderData ? `${dict.fr[loaderData.specialty]} — ${cityName(loaderData.city, "fr")}.` : "" },
     { property: "og:title", content: loaderData?.name ?? "IRAQ LAW 2027" },
     { property: "og:description", content: loaderData ? dict.fr[loaderData.specialty] : "" },
   ] }),
