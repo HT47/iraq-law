@@ -23,6 +23,7 @@ export type Database = {
           id: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           amended_by_document_id: string
           article_no?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           text: string
           text_normalized: string
         }
+        ComputedFields: never
         Insert: {
           applies_in_krg?: boolean
           article_no: string
@@ -124,6 +126,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doc_type: string
